@@ -1,0 +1,25 @@
+name: Build Windows EXE
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build release executable
+        run: cargo build --release
+
+      - name: Upload quietwin.exe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: quietwin-windows-exe
+          path: target/release/quietwin.exe
+          if-no-files-found: error
