@@ -5,7 +5,7 @@ use sysinfo::{ProcessesToUpdate, System};
 
 pub fn scan_background_apps() -> Vec<BackgroundApp> {
     let mut system = System::new();
-    system.refresh_processes(ProcessesToUpdate::All, true);
+    system.refresh_processes(ProcessesToUpdate::All);
 
     let mut groups: BTreeMap<String, BackgroundApp> = BTreeMap::new();
 
